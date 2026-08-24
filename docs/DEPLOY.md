@@ -35,14 +35,28 @@ The rewrite sends every path to `index.html`. The app routes on the URL *hash*
 (`#/account`, `#/ops-console-7f3a`), so deep links work without it, but the
 rewrite means a stray path still lands on the app rather than a 404.
 
+## Live deployment
+
+- Production: <https://refund-navy-one.vercel.app>
+- Dashboard: <https://vercel.com/eva-helpfulls-projects/refund>
+- Scope: team `eva-helpfulls-projects`
+
 ## After the first deploy
 
-1. Add the deployment URL to Supabase → Authentication → URL Configuration:
-   - **Site URL**: `https://<your-domain>`
-   - **Redirect URLs**: add `https://<your-domain>/**`
+1. **Required.** Add the deployment URL to Supabase → Authentication → URL
+   Configuration:
+   - **Site URL**: `https://refund-navy-one.vercel.app`
+   - **Redirect URLs**: add `https://refund-navy-one.vercel.app/**`
 
-   Without this, confirmation links in signup emails point at localhost and
-   customers cannot finish signing up.
+   Without this, confirmation links in signup emails still point at
+   `localhost:5173` and no customer can finish signing up. This cannot be done
+   from the app — it needs the dashboard, or a Supabase personal access token
+   against the Management API (the project's secret key is not one).
+
+2. **Connect the Git repository** for deploy-on-push: Project → Settings → Git
+   → Connect. The API could not do this automatically because the Vercel
+   account has no GitHub login connection. Until then, deploy with
+   `vercel deploy --prod` from the project directory.
 
 2. Check the three surfaces:
    - `/` — marketing site, floating support widget bottom-right
