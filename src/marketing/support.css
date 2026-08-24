@@ -1,0 +1,488 @@
+/**
+ * Floating support widget.
+ *
+ * The panel scales out of the launcher's own corner rather than sliding in from
+ * nowhere, so the button visibly becomes the window. Every animation here moves
+ * only transform and opacity — nothing animates a layout property, so none of
+ * it can force a reflow while the page behind is still scrolling.
+ *
+ * Imported by SupportLauncher.tsx, so it only loads with the widget.
+ */
+
+.mk-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(140deg, #4f46e5, #6d5cf5 55%, #a855f7);
+  box-shadow:
+    0 12px 28px -8px rgba(79, 70, 229, 0.7),
+    0 2px 8px rgba(2, 6, 23, 0.24);
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.42s ease;
+}
+.mk-launcher:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 18px 36px -8px rgba(79, 70, 229, 0.85),
+    0 3px 10px rgba(2, 6, 23, 0.3);
+}
+.mk-launcher[data-open="true"] {
+  transform: rotate(90deg) scale(0.94);
+}
+
+/* Both icons share one grid cell and cross-fade, so the button never resizes. */
+.mk-launcher-icon {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.24s ease,
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mk-launcher-icon[data-hide="true"] {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+
+.mk-launcher-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 21px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  animation: mk-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A slow halo, so the button reads as live without demanding attention. */
+.mk-launcher-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid #818cf8;
+  opacity: 0;
+  animation: mk-halo 3.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes mk-halo {
+  0% { transform: scale(1); opacity: 0.5; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes mk-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.mk-support-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  width: min(384px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 132px));
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3e8f4;
+  box-shadow:
+    0 32px 70px -24px rgba(15, 23, 42, 0.4),
+    0 8px 20px -12px rgba(15, 23, 42, 0.24);
+  /* Grows out of the launcher, which sits just below the bottom-right corner. */
+  transform-origin: calc(100% - 8px) calc(100% + 60px);
+  opacity: 0;
+  transform: scale(0.82) translateY(14px);
+  transition:
+    opacity 0.24s ease,
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mk-support-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.mk-support-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #4338ca, #6d5cf5 52%, #9333ea);
+}
+.mk-support-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mk-support-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  opacity: 0.82;
+}
+.mk-support-back {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mk-support-back:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.mk-support-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #f6f8fd;
+}
+.mk-support-pad {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.mk-support-hello {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e3e8f4;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #33415c;
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-support-hello-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.12);
+}
+
+.mk-support-label {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b1226;
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-support-input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #e3e8f4;
+  background: #ffffff;
+  font-size: 13.5px;
+  color: #0b1226;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mk-support-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+.mk-support-hint {
+  margin: -8px 0 12px;
+  font-size: 11.5px;
+  color: #64748b;
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-support-error {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  font-size: 12.5px;
+  color: #b91c1c;
+  animation: mk-shake 0.4s ease;
+}
+@keyframes mk-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.mk-support-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(120deg, #4f46e5, #6d5cf5 60%, #a855f7);
+  box-shadow: 0 10px 22px -12px rgba(79, 70, 229, 0.9);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-support-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 1);
+}
+.mk-support-primary:disabled {
+  opacity: 0.65;
+}
+
+.mk-support-switch {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-support-switch button {
+  font-weight: 600;
+  color: #4f46e5;
+}
+.mk-support-switch button:hover {
+  text-decoration: underline;
+}
+
+.mk-support-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  text-align: left;
+  border-radius: 13px;
+  border: 1px solid #e3e8f4;
+  background: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+.mk-support-row:hover {
+  transform: translateX(3px);
+  border-color: #a5b4fc;
+}
+.mk-support-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b1226;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-support-row-preview {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-support-row-badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mk-support-in {
+  animation: mk-support-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mk-support-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Thread ─────────────────────────────────────────────────────────────── */
+
+.mk-support-thread {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.mk-support-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  scroll-behavior: smooth;
+}
+.mk-bubble-row {
+  display: flex;
+  margin-bottom: 8px;
+  animation: mk-bubble-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mk-bubble-row.is-own {
+  justify-content: flex-end;
+}
+
+.mk-bubble {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 16px 16px 16px 4px;
+  background: #ffffff;
+  border: 1px solid #e3e8f4;
+  color: #0b1226;
+}
+.is-own .mk-bubble {
+  border-radius: 16px 16px 4px 16px;
+  border-color: transparent;
+  background: linear-gradient(135deg, #4f46e5, #6d5cf5);
+  color: #fff;
+}
+.mk-bubble-body {
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.mk-bubble-time {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+.is-own .mk-bubble-time {
+  justify-content: flex-end;
+}
+
+@keyframes mk-bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Three dots while a message is in flight. */
+.mk-typing {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+.mk-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #94a3b8;
+  animation: mk-typing 1.1s ease-in-out infinite;
+}
+.mk-typing span:nth-child(2) { animation-delay: 0.15s; }
+.mk-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes mk-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.mk-support-compose {
+  padding: 10px;
+  border-top: 1px solid #e3e8f4;
+  background: #ffffff;
+}
+.mk-support-compose .mk-support-input {
+  margin-bottom: 0;
+}
+.mk-support-send {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #6d5cf5);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.mk-support-send:hover:not(:disabled) {
+  transform: scale(1.07);
+}
+.mk-support-send:disabled {
+  opacity: 0.4;
+}
+
+.mk-spin {
+  animation: mk-rotate 0.9s linear infinite;
+}
+@keyframes mk-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .mk-support-panel {
+    right: 12px;
+    left: 12px;
+    bottom: 84px;
+    width: auto;
+    height: min(70vh, calc(100vh - 116px));
+  }
+  .mk-launcher {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-launcher,
+  .mk-launcher-icon,
+  .mk-support-panel,
+  .mk-support-row,
+  .mk-support-primary,
+  .mk-support-send {
+    transition: opacity 0.15s ease;
+  }
+  .mk-launcher-ping,
+  .mk-typing span {
+    animation: none;
+  }
+  .mk-support-hello,
+  .mk-support-label,
+  .mk-support-hint,
+  .mk-support-in,
+  .mk-bubble-row,
+  .mk-support-primary,
+  .mk-support-switch,
+  .mk-launcher-badge {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .mk-support-panel[data-open="true"] {
+    transform: none;
+  }
+  .mk-support-scroll {
+    scroll-behavior: auto;
+  }
+}

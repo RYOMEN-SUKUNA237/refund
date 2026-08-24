@@ -1,0 +1,10 @@
+{
+  "description": "Manage and track store refunds with an intuitive dashboard that helps merchants review, approve, and analyze refund requests efficiently.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

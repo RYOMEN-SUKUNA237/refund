@@ -1,0 +1,402 @@
+/**
+ * Marketing site styles.
+ *
+ * Scoped under `.mk` so nothing here can leak into the admin console, and so
+ * the console's `.dark` class on <html> cannot repaint the public site: every
+ * colour below is stated outright rather than inherited from the app tokens.
+ */
+
+.mk {
+  --mk-ink: #0b1226;
+  --mk-ink-soft: #33415c;
+  --mk-muted: #64748b;
+  --mk-paper: #ffffff;
+  --mk-paper-2: #f6f8fd;
+  --mk-line: #e3e8f4;
+
+  --mk-night: #070d1c;
+  --mk-night-2: #0d1730;
+  --mk-night-line: #1d2b4d;
+  --mk-night-ink: #eef2ff;
+  --mk-night-muted: #93a3c4;
+
+  --mk-indigo: #4f46e5;
+  --mk-indigo-soft: #818cf8;
+  --mk-cyan: #22d3ee;
+  --mk-violet: #a855f7;
+  --mk-mint: #34d399;
+
+  --mk-shell: 1200px;
+
+  color: var(--mk-ink);
+  background: var(--mk-paper);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.mk ::selection {
+  background: color-mix(in oklab, var(--mk-indigo) 26%, transparent);
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+.mk-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.mk-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* A gradient that runs through the headline. */
+.mk-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--mk-indigo-soft) 0%,
+    var(--mk-cyan) 42%,
+    var(--mk-violet) 82%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Reveal ───────────────────────────────────────────────────────────────── */
+
+.mk [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.mk [data-reveal="left"] {
+  transform: translate3d(-38px, 0, 0);
+}
+.mk [data-reveal="right"] {
+  transform: translate3d(38px, 0, 0);
+}
+.mk [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+.mk [data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+
+.mk-night {
+  background: var(--mk-night);
+  color: var(--mk-night-ink);
+}
+
+/* Blends the dark band into the paper above and below it. */
+.mk-blend-top::before,
+.mk-blend-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+}
+.mk-blend-top::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--mk-paper), transparent);
+}
+.mk-blend-bottom::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--mk-paper), transparent);
+}
+
+.mk-card {
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  border-radius: 20px;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s ease;
+}
+.mk-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--mk-indigo) 34%, var(--mk-line));
+  box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.4);
+}
+
+.mk-card-night {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--mk-night-line);
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.mk-btn:hover {
+  transform: translateY(-2px);
+}
+.mk-btn-primary {
+  background: linear-gradient(120deg, var(--mk-indigo), #6d5cf5 55%, var(--mk-violet));
+  color: #ffffff;
+  box-shadow: 0 18px 40px -20px rgba(79, 70, 229, 0.9);
+}
+.mk-btn-primary:hover {
+  box-shadow: 0 22px 48px -18px rgba(79, 70, 229, 1);
+}
+.mk-btn-ghost {
+  border: 1px solid var(--mk-line);
+  color: var(--mk-ink);
+  background: var(--mk-paper);
+}
+.mk-btn-ghost:hover {
+  border-color: color-mix(in oklab, var(--mk-indigo) 40%, var(--mk-line));
+}
+.mk-btn-night {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--mk-night-ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+.mk-btn-night:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+
+.mk-mesh circle {
+  animation: mk-drift 22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.mk-mesh circle:nth-child(2) {
+  animation-duration: 27s;
+  animation-delay: -6s;
+}
+.mk-mesh circle:nth-child(3) {
+  animation-duration: 31s;
+  animation-delay: -12s;
+}
+
+@keyframes mk-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.14);
+  }
+}
+
+.mk-tilt {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.15s linear;
+  transform-style: preserve-3d;
+}
+
+/* ── Marquee ──────────────────────────────────────────────────────────────── */
+
+.mk-marquee {
+  display: flex;
+  width: max-content;
+  animation: mk-marquee 38s linear infinite;
+}
+.mk-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes mk-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mk-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 30px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: currentColor;
+  opacity: 0.62;
+  transition: opacity 0.3s ease;
+}
+.mk-partner:hover {
+  opacity: 1;
+}
+
+/* ── Pinned scenes ────────────────────────────────────────────────────────── */
+
+.mk-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* On a phone the fixed header sits over the top of a pinned panel, and the
+   panel is tall enough that centring alone does not clear it. */
+@media (max-width: 767px) {
+  .mk-pin {
+    padding-top: 58px;
+    padding-bottom: 12px;
+  }
+}
+
+/* The character-zoom bridge: a word scaled up until its counters swallow
+   the screen, revealing the next section through the letterform. */
+.mk-zoom-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* ── Misc ─────────────────────────────────────────────────────────────────── */
+
+.mk-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--mk-line), transparent);
+}
+
+.mk-stat-number {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.mk-quote-card {
+  break-inside: avoid;
+}
+
+.mk-scroll-hint {
+  animation: mk-bob 2.4s ease-in-out infinite;
+}
+@keyframes mk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.mk-glow-ring::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, var(--mk-indigo-soft), var(--mk-cyan), var(--mk-violet));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-marquee,
+  .mk-mesh circle,
+  .mk-scroll-hint {
+    animation: none;
+  }
+  .mk-card:hover,
+  .mk-btn:hover {
+    transform: none;
+  }
+}
+
+/* ── Showcase panels ─────────────────────────────────────────────────────────
+   The scroll loop writes transform/opacity/filter on these every frame, so
+   they carry no transition of their own — only their contents animate, and
+   only once the panel becomes the focused one. */
+.mk .mk-panel {
+  transform-origin: 50% 50%;
+  transform: perspective(1600px) scale(0.9);
+  opacity: 0.5;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+.mk .mk-panel [data-grow] {
+  transform: scaleY(0.24);
+  transform-origin: bottom;
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mk .mk-panel[data-seen="true"] [data-grow] {
+  transform: scaleY(1);
+}
+
+.mk .mk-panel [data-stagger] > * {
+  opacity: 0.22;
+  transform: translateX(-14px);
+  transition:
+    opacity 520ms ease,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mk .mk-panel[data-seen="true"] [data-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(1) { transition-delay: 60ms; }
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(2) { transition-delay: 130ms; }
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(3) { transition-delay: 200ms; }
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(4) { transition-delay: 270ms; }
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(5) { transition-delay: 340ms; }
+.mk .mk-panel[data-seen="true"] [data-stagger] > *:nth-child(6) { transition-delay: 410ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk .mk-panel {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .mk .mk-panel [data-grow],
+  .mk .mk-panel [data-stagger] > * {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
