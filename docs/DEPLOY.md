@@ -58,12 +58,12 @@ rewrite means a stray path still lands on the app rather than a 404.
    account has no GitHub login connection. Until then, deploy with
    `vercel deploy --prod` from the project directory.
 
-2. Check the three surfaces:
+3. Check the three surfaces:
    - `/` — marketing site, floating support widget bottom-right
    - `/#/account` — customer portal
    - `/#/ops-console-7f3a` — operations console (merchant login)
 
-3. Settings → Data source in the console should read "Supabase". If it says
+4. Settings → Data source in the console should read "Supabase". If it says
    "This browser", the environment variables did not reach the build.
 
 ## Notes
