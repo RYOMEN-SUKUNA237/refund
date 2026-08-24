@@ -1,7 +1,8 @@
 {
-  "description": "Manage and track store refunds with an intuitive dashboard that helps merchants review, approve, and analyze refund requests efficiently.",
+  "title": "Meridian — Refunds, resolved before they escalate",
+  "description": "Meridian is the refund and dispute layer for modern commerce. Review every request against the original charge, approve in full or in part, and watch balances recompute from the ledger.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

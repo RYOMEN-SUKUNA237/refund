@@ -23,3 +23,6 @@ logs/
 .env
 .env.local
 .env.*.local
+
+# Vercel CLI local link — machine-specific, never committed
+.vercel/
